@@ -1,0 +1,63 @@
+Approach to Solving the Problem
+
+1. Define the Order model
+
+    Design an Order entity containing these attributes: Order ID, Customer Name, Priority, Amount, Delivery Date.
+    Define how orders will be compared for ordering purposes (e.g., by priority, or by delivery date as a secondary criterion).
+    Decide tie-breaking rules when two orders have the same priority (e.g., earlier delivery date or higher amount first).
+
+2. Priority handling with a heap structure
+
+    Use a heap (priority queue) to ensure highest-priority orders are processed first.
+    When a new order arrives, insert it into the heap according to its priority.
+    When processing, always extract (poll) the top element from the heap to get the current highest-priority order.
+    Ensure processed orders are removed from all storage structures so they are not reprocessed.
+    Define priority semantics clearly (e.g., higher numeric value = higher priority, or vice versa).
+
+3. Fast storage and retrieval using hashing
+
+    Store orders in a hash table keyed by Order ID for O(1) average lookup.
+    Use the hash table for direct retrieval (search by Order ID) and for maintaining a master record of all active orders.
+    Rely on the underlying hash implementation’s collision handling (chaining/linked buckets) for robustness.
+    Keep the heap and hash storage synchronized on inserts and removals.
+
+4. Sorting and searching of order lists
+
+    For sorted views (by amount or delivery date), extract the collection of orders into a list and apply an efficient sort (merge sort, quick sort, or heap sort).
+    After sorting, enable binary search for lookups on the sorted key (e.g., if sorted by Order ID or by a unique field).
+    For searches by customer name or non-key attributes, use a linear scan or maintain secondary indices (e.g., a multimap from customer name to orders) for faster retrieval.
+    Choose sorting algorithm based on expected data size and stability needs (stable sort if relative order matters).
+
+5. Order processing workflow (menu-driven)
+
+    Present a simple menu with options: Add Order, Process Highest Priority, Search Orders, Sort Orders, Exit.
+    Add Order: validate input, insert order into both the hash storage and the heap.
+    Process Highest Priority: extract top order from the heap, remove it from hash storage, and record/log the processed order.
+    Search: allow lookup by Order ID (hash lookup) or by Customer Name (secondary index or scan).
+    Sort: provide sorted lists by chosen criteria (amount or delivery date) and display results to admin.
+    Loop back to the menu until the user chooses to exit.
+
+
+============    
+
+Functional Requirements:
+
+    Order Management
+        Add new orders with details such as Order ID, Customer Name, Priority, Delivery Date, and Amount.
+        Store orders in a HashMap for quick lookups.
+    Priority-Based Processing
+        Maintain a Priority Queue (Heap) to process high-priority orders first.
+        Remove processed orders from both the priority queue and hash storage.
+    Order Search
+        Search for orders by Order ID or Customer Name using hashing for fast retrieval.
+    Sorting of Orders
+        Sort orders by Delivery Date or Amount using efficient sorting algorithms (Merge Sort, Quick Sort, or Heap Sort).
+    User Interaction
+        Provide a menu-driven interface with options to Add Orders, Process Orders, Search Orders, Sort Orders, and Exit.
+    Output & Reporting
+        Display processed orders in priority order.
+        Show sorted lists of orders based on selected criteria.
+        Output search results with complete order details.
+    Documentation
+        Include explanations of data structures, algorithms used, and their time complexities.
+
